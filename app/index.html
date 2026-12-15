@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI知识库客服</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:20px auto;padding:0 16px;background:#f6f7f9}
+h2{color:#1a1a2e}#log{background:#fff;border-radius:12px;padding:16px;min-height:320px;box-shadow:0 2px 12px #0001}
+.msg{margin:10px 0;line-height:1.6}.me{text-align:right}.me span{background:#2563eb;color:#fff;padding:8px 12px;border-radius:14px;display:inline-block}
+.bot span{background:#eef2ff;padding:8px 12px;border-radius:14px;display:inline-block;white-space:pre-wrap}
+.src{font-size:12px;color:#888}input{width:75%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{padding:12px 20px;background:#2563eb;color:#fff;border:0;border-radius:10px;font-size:16px;cursor:pointer}</style></head>
+<body><h2>🤖 AI知识库客服</h2><div id="log"><div class="msg bot"><span>您好，我是智能客服，请问有什么可以帮您？</span></div></div>
+<p><input id="q" placeholder="输入问题，回车发送" onkeydown="if(event.key==='Enter')send()">
+<button onclick="send()">发送</button></p>
+<script>async function send(){const q=document.getElementById('q');const v=q.value.trim();if(!v)return;q.value='';
+const log=document.getElementById('log');log.innerHTML+='<div class="msg me"><span>'+v+'</span></div>';
+const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:v})});
+const d=await r.json();let s=d.sources&&d.sources.length?'<div class="src">来源：'+d.sources.map(x=>x.source).join('、')+'</div>':'';
+log.innerHTML+='<div class="msg bot"><span>'+d.answer+'</span>'+s+'</div>';window.scrollTo(0,document.body.scrollHeight);}</script>
+</body></html>
