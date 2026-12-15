@@ -84,7 +84,7 @@ curl -X POST http://localhost:8000/api/docs/text -H 'Content-Type: application/j
 - **定制版**：接入微信/企业微信、专属界面、多知识库、权限管理、数据统计
 - **长期维护**：模型切换、文档更新、故障排查包月服务
 
-联系方式：<!-- TODO: 填微信/邮箱 -->（GitHub Issue 留言也可以）
+联系方式：jay-0217@muse.ai（GitHub Issue 留言也可以）
 
 ## License
 
